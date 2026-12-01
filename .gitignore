@@ -1,0 +1,13 @@
+# Backend Java / Maven / WildFly
+backend/target/
+*.log
+
+# Frontend React / Vite
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.local
+
+# IDEs / OS
+.DS_Store
+*.iml

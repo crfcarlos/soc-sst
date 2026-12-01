@@ -1,0 +1,28 @@
+# Script CLI para configurar módulo JDBC MySQL + DataSource SstMySqlDS em um WildFly externo ($WILDFLY_HOME)
+# Uso:
+#   $WILDFLY_HOME/bin/jboss-cli.sh --connect --properties=config/wildfly/mysql-driver.properties --file=config/wildfly/setup-external-wildfly.cli
+# Ou informe -Dmysql.jar=/caminho/para/mysql-connector-j-8.4.0.jar
+
+module add --name=com.mysql --resources=${mysql.jar} --dependencies=java.sql,java.transaction.api
+
+if (outcome != success) of /subsystem=datasources/jdbc-driver=mysql:read-resource
+    /subsystem=datasources/jdbc-driver=mysql:add(driver-name=mysql,driver-module-name=com.mysql,driver-class-name=com.mysql.cj.jdbc.Driver)
+end-if
+
+if (outcome != success) of /subsystem=datasources/data-source=SstMySqlDS:read-resource
+    data-source add \
+        --name=SstMySqlDS \
+        --jndi-name=java:jboss/datasources/SstMySqlDS \
+        --driver-name=mysql \
+        --connection-url="${env.SST_DB_URL:jdbc:mysql://localhost:3306/sst_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}" \
+        --user-name="${env.SST_DB_USER:sst_user}" \
+        --password="${env.SST_DB_PASSWORD:sst_password}" \
+        --min-pool-size=5 \
+        --max-pool-size=20 \
+        --valid-connection-checker-class-name=org.jboss.jca.adapters.jdbc.extensions.mysql.MySQLValidConnectionChecker \
+        --exception-sorter-class-name=org.jboss.jca.adapters.jdbc.extensions.mysql.MySQLExceptionSorter \
+        --validate-on-match=true \
+        --background-validation=false
+end-if
+
+:reload

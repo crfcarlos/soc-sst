@@ -1,0 +1,18 @@
+# Script CLI executado automaticamente no provisionamento do WildFly (wildfly-maven-plugin)
+# O driver 'mysql' é instalado automaticamente pela camada Galleon 'mysql-driver'.
+
+if (outcome != success) of /subsystem=datasources/data-source=SstMySqlDS:read-resource
+    data-source add \
+        --name=SstMySqlDS \
+        --jndi-name=java:jboss/datasources/SstMySqlDS \
+        --driver-name=mysql \
+        --connection-url="${env.SST_DB_URL:jdbc:mysql://localhost:3306/sst_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}" \
+        --user-name="${env.SST_DB_USER:sst_user}" \
+        --password="${env.SST_DB_PASSWORD:sst_password}" \
+        --min-pool-size=5 \
+        --max-pool-size=20 \
+        --valid-connection-checker-class-name=org.jboss.jca.adapters.jdbc.extensions.mysql.MySQLValidConnectionChecker \
+        --exception-sorter-class-name=org.jboss.jca.adapters.jdbc.extensions.mysql.MySQLExceptionSorter \
+        --validate-on-match=true \
+        --background-validation=false
+end-if
