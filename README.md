@@ -1,4 +1,4 @@
-# SST Operacional — Sistema de Saúde e Segurança no Trabalho
+# SST Operacional — Gestão de Saúde e Segurança no Trabalho
 
 Aplicação full stack para gestão de **Saúde e Segurança no Trabalho (SST)**, com controle de colaboradores, validação de **ASO (Atestado de Saúde Ocupacional)**, catálogo de **EPIs (Equipamentos de Proteção Individual / NR-6)** e registro de entregas com rastreabilidade legal.
 
