@@ -208,7 +208,7 @@ npm run build        # Gera o build de produção em frontend/dist/
      --file=backend/config/wildfly/setup-external-wildfly.cli
    ```
 2. Gere o `.war` e faça o deploy:
-   ```bash 
+   ```bash
    cd backend
    mvn clean package
    cp target/sst-api.war $WILDFLY_HOME/standalone/deployments/
