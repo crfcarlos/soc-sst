@@ -1,6 +1,8 @@
-# SST Operacional — Gestão de Saúde e Segurança no Trabalho
+# SST Operacional — Saúde e Segurança no Trabalho
 
 Aplicação full stack para gestão de **Saúde e Segurança no Trabalho (SST)**, com controle de colaboradores, validação de **ASO (Atestado de Saúde Ocupacional)**, catálogo de **EPIs (Equipamentos de Proteção Individual / NR-6)** e registro de entregas com rastreabilidade legal.
+
+A entrega de **EPIs** não é apenas um registro cadastral — envolve conformidade legal e segurança ocupacional. Se o colaborador estiver com o ASO vencido ou inativo, a entrega deve ser bloqueada na regra de negócio e auditada.
 
 ---
 
@@ -14,7 +16,7 @@ O projeto está dividido em dois módulos independentes (`backend/` e `frontend/
 - **MicroProfile JWT 2.1** (SmallRye JWT — assinatura e validação RS256) e **MicroProfile Config 3.1**
 - **WildFly 34.0.0.Final** com provisionamento automático via `wildfly-maven-plugin` + Galleon (`jaxrs-server`, `jpa`, `mysql-driver`, `microprofile-jwt`, `management`)
 - **MySQL 8** via DataSource JNDI `java:jboss/datasources/SstMySqlDS`
-- **Redis** (Jedis) para cache *cache-aside* de aptidão/status do ASO com TTL curto e degradação graciosa
+- **Redis** (Jedis) para cache *cache-aside* de aptidão/status do ASO com TTL (tempo de vida) curto e degradação graciosa
 - **AWS SDK v2 (SNS / SQS)** para publicação assíncrona de eventos de entrega de EPI com fallback seguro para modo local
 - **Arquitetura Hexagonal / Clean Architecture + SOLID** (`domain` e `application` 100% livres de dependências de framework)
 - **Testes unitários:** JUnit 5 + Mockito (`51` testes isolados)
